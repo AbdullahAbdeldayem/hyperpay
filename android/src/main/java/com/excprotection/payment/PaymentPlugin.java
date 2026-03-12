@@ -147,7 +147,7 @@ public class PaymentPlugin  implements
     checkoutSettings.setPaymentFormListener(new CustomFormListener());
 
     // SHOW TOTAL PAYMENT AMOUNT IN BUTTON
-    // checkoutSettings.setTotalAmountRequired(true);
+     checkoutSettings.setTotalAmountRequired(true);
 
     //SET SHOPPER
     //checkoutSettings.setShopperResultUrl(ShopperResultUrl + "://result");

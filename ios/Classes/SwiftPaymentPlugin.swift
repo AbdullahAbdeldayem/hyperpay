@@ -117,7 +117,9 @@ public class SwiftPaymentPlugin: NSObject,FlutterPlugin ,SFSafariViewControllerD
          DispatchQueue.main.async{
 
              let checkoutSettings = OPPCheckoutSettings()
+
              checkoutSettings.paymentBrands = self.brandsReadyUi;
+             checkoutSettings.displayTotalAmount = true
              if(self.brandsReadyUi.contains("APPLEPAY")){
                checkoutSettings.applePayType = PKPaymentButtonType.buy
                      let paymentRequest = OPPPaymentProvider.paymentRequest(withMerchantIdentifier: self.applePaybundel, countryCode: self.countryCode)
