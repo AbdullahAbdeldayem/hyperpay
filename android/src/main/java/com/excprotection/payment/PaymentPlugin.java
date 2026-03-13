@@ -172,7 +172,13 @@ public class PaymentPlugin  implements
     Intent intent = new Intent(context.getApplicationContext(), CheckoutActivity.class);
     intent.putExtra(CheckoutActivity.CHECKOUT_SETTINGS, checkoutSettings);
     intent.putExtra(CheckoutActivity.CHECKOUT_RECEIVER, componentName);
-
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+      Window window = activity.getWindow();
+      window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+      window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+      // Use your hex color #0F67FE here
+      window.setStatusBarColor(Color.parseColor("#0F67FE"));
+    }
     // START ACTIVITY
     activity.startActivityForResult(intent, 242);
 
