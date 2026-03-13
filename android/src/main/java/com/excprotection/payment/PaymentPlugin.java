@@ -186,7 +186,7 @@ public class PaymentPlugin  implements
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
         activity.getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
       }
-    }, 100); // 100ms delay ensures it happens after HyperPay sets its default
+    }, 500); // 100ms delay ensures it happens after HyperPay sets its default
   }
   private void storedCardPayment(String checkoutId) {
 
