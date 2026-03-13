@@ -45,6 +45,10 @@ import android.view.View;               // for View.SYSTEM_UI_FLAG_LIGHT_STATUS_
 import androidx.core.content.ContextCompat; // for ContextCompat.getColor()
 import android.os.Handler;              // for Handler
 import android.os.Looper;
+import android.view.Window;
+import android.view.WindowManager;
+import android.graphics.Color;
+
 public class PaymentPlugin  implements
         PluginRegistry.ActivityResultListener ,ActivityAware
         , FlutterPlugin, MethodCallHandler , PluginRegistry.NewIntentListener, ITransactionListener {
