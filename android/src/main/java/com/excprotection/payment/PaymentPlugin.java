@@ -40,7 +40,11 @@ import android.widget.Toast;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-
+import android.os.Build;                // for Build.VERSION.SDK_INT
+import android.view.View;               // for View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+import androidx.core.content.ContextCompat; // for ContextCompat.getColor()
+import android.os.Handler;              // for Handler
+import android.os.Looper;
 public class PaymentPlugin  implements
         PluginRegistry.ActivityResultListener ,ActivityAware
         , FlutterPlugin, MethodCallHandler , PluginRegistry.NewIntentListener, ITransactionListener {
