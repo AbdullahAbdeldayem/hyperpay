@@ -172,10 +172,10 @@ public class PaymentPlugin  implements
     Intent intent = new Intent(context.getApplicationContext(), CheckoutActivity.class);
     intent.putExtra(CheckoutActivity.CHECKOUT_SETTINGS, checkoutSettings);
     intent.putExtra(CheckoutActivity.CHECKOUT_RECEIVER, componentName);
-
+    fixHyperPayStatusBar(activity);
     // START ACTIVITY
     activity.startActivityForResult(intent, 242);
-    fixHyperPayStatusBar(activity);
+
   }
   private void fixHyperPayStatusBar(Activity activity) {
     new Handler(Looper.getMainLooper()).postDelayed(() -> {
