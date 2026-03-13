@@ -175,7 +175,7 @@ public class PaymentPlugin  implements
 
     // START ACTIVITY
     activity.startActivityForResult(intent, 242);
-    fixHyperPayStatusBar(activity);
+
   }
   private void fixHyperPayStatusBar(Activity activity) {
     new Handler(Looper.getMainLooper()).postDelayed(() -> {
