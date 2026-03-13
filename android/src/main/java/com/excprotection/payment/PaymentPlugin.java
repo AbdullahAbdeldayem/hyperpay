@@ -182,6 +182,9 @@ public class PaymentPlugin  implements
       window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
       // Use your hex color #0F67FE here
       window.setStatusBarColor(Color.parseColor("#0F67FE"));
+      View decor = window.getDecorView();
+      // Clearing this flag makes the icons white
+      decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
     }
     // START ACTIVITY
     activity.startActivityForResult(intent, 242);
