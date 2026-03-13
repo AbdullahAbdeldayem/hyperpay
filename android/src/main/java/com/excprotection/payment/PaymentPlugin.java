@@ -171,9 +171,19 @@ public class PaymentPlugin  implements
 
     // START ACTIVITY
     activity.startActivityForResult(intent, 242);
-
+    fixHyperPayStatusBar(activity);
   }
+  private void fixHyperPayStatusBar(Activity activity) {
+    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+      // Set the status bar color to your headerBackground
+      activity.getWindow().setStatusBarColor(ContextCompat.getColor(activity, R.color.headerBackground));
 
+      // Optional: make status bar icons dark if background is light
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        activity.getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+      }
+    }, 100); // 100ms delay ensures it happens after HyperPay sets its default
+  }
   private void storedCardPayment(String checkoutId) {
 
     try {
