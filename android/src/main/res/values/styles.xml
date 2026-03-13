@@ -16,6 +16,7 @@
         <item name="android:statusBarColor">@color/headerBackground</item>
         <item name="android:windowTranslucentStatus">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <!-- EditText Style -->
