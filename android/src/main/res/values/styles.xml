@@ -13,6 +13,9 @@
         <item name="checkoutProgressBarStyle">@style/NewCheckoutTheme.checkoutProgressBarStyle</item>
         <item name="checkoutEditTextStyle">@style/NewCheckoutTheme.EditText</item>
         <item name="checkoutHelperTextViewStyle">@style/NewCheckoutTheme.HelperTextView</item>
+        <item name="android:statusBarColor">@color/headerBackground</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
     <!-- EditText Style -->
