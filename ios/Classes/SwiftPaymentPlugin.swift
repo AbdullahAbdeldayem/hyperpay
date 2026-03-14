@@ -146,7 +146,7 @@ public class SwiftPaymentPlugin: NSObject,FlutterPlugin ,SFSafariViewControllerD
              self.checkoutProvider?.delegate = self
              if self.brandsReadyUi.count == 1 && self.brandsReadyUi.contains("APPLEPAY") {
              // Direct presentation of Apple Pay sheet
-             self.checkoutProvider?.presentCheckout(forPaymentBrand: "APPLEPAY", loadingHandler: { (isLoading) in
+             self.checkoutProvider?.presentCheckout(withPaymentBrand: "APPLEPAY", loadingHandler: { (isLoading) in
              // Handle loading state if needed
              }, completionHandler: {
                  (transaction, error) in
@@ -179,7 +179,7 @@ public class SwiftPaymentPlugin: NSObject,FlutterPlugin ,SFSafariViewControllerD
              }
              else if self.brandsReadyUi.count == 1 && self.brandsReadyUi.contains("STC_PAY") {
                  // Direct presentation of Apple Pay sheet
-                 self.checkoutProvider?.presentCheckout(forPaymentBrand: "STC_PAY", loadingHandler: { (isLoading) in
+                 self.checkoutProvider?.presentCheckout(withPaymentBrand: "STC_PAY", loadingHandler: { (isLoading) in
                      // Handle loading state if needed
                  }, completionHandler: {
                      (transaction, error) in
