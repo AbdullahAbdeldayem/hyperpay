@@ -177,17 +177,22 @@ public class PaymentPlugin  implements
     Intent intent = new Intent(context.getApplicationContext(), CheckoutActivity.class);
     intent.putExtra(CheckoutActivity.CHECKOUT_SETTINGS, checkoutSettings);
     intent.putExtra(CheckoutActivity.CHECKOUT_RECEIVER, componentName);
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-      Window window = activity.getWindow();
-      window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-      window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
-      // Use your hex color #0F67FE here
-      window.setStatusBarColor(Color.parseColor("#0F67FE"));
-      WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
-      if (controller != null) {
-        controller.setAppearanceLightStatusBars(false);
-      }
+    Window window = activity.getWindow();
+    window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+    window.setStatusBarColor(Color.parseColor("#0F67FE"));
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      // For Android 11+
+      window.getInsetsController().setSystemBarsAppearance(0, android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+      // For Android 6 to 10
+      View decorView = window.getDecorView();
+      int flags = decorView.getSystemUiVisibility();
+      // Clearing this flag (using ~) makes icons WHITE
+      flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+      decorView.setSystemUiVisibility(flags);
     }
+
     // START ACTIVITY
     activity.startActivityForResult(intent, 242);
 
