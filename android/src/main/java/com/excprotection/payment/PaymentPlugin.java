@@ -48,6 +48,7 @@ import android.os.Looper;
 import android.view.Window;
 import android.view.WindowManager;
 import android.graphics.Color;
+import android.view.WindowInsetsController;
 
 public class PaymentPlugin  implements
         PluginRegistry.ActivityResultListener ,ActivityAware
@@ -182,9 +183,20 @@ public class PaymentPlugin  implements
       window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
       // Use your hex color #0F67FE here
       window.setStatusBarColor(Color.parseColor("#0F67FE"));
-      View decor = window.getDecorView();
-      // Clearing this flag makes the icons white
-      decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        // Modern way for Android 11 and above
+
+        window.setStatusBarColor(Color.parseColor("#0F67FE"));
+        window.getInsetsController().setSystemBarsAppearance(0,
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        // Legacy way for Android 6 to 10
+
+        window.setStatusBarColor(Color.parseColor("#0F67FE"));
+        View decor = window.getDecorView();
+        // Clearing the flag forces white icons
+        decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+      }
     }
     // START ACTIVITY
     activity.startActivityForResult(intent, 242);
