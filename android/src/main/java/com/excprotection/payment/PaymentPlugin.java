@@ -183,19 +183,9 @@ public class PaymentPlugin  implements
       window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
       // Use your hex color #0F67FE here
       window.setStatusBarColor(Color.parseColor("#0F67FE"));
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        // Modern way for Android 11 and above
-
-        window.setStatusBarColor(Color.parseColor("#0F67FE"));
-        window.getInsetsController().setSystemBarsAppearance(0,
-                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
-      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        // Legacy way for Android 6 to 10
-
-        window.setStatusBarColor(Color.parseColor("#0F67FE"));
-        View decor = window.getDecorView();
-        // Clearing the flag forces white icons
-        decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+      WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
+      if (controller != null) {
+        controller.setAppearanceLightStatusBars(false);
       }
     }
     // START ACTIVITY
