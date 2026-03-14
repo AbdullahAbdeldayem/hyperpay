@@ -186,12 +186,11 @@ public class SwiftPaymentPlugin: NSObject,FlutterPlugin ,SFSafariViewControllerD
                      // Executed if the shopper closes the payment page prematurely
                      print(self.transaction.debugDescription)
                  })
-             }
-         }
+             }}
          }
 
 
-     }
+
 
 
     private func openCustomUI(checkoutId: String,result1: @escaping FlutterResult) {
