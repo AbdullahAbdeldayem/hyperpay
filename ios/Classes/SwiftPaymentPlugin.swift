@@ -144,39 +144,52 @@ public class SwiftPaymentPlugin: NSObject,FlutterPlugin ,SFSafariViewControllerD
              self.setThem(checkoutSettings: checkoutSettings, hexColorString: self.themColorHex)
              self.checkoutProvider = OPPCheckoutProvider(paymentProvider: self.provider, checkoutID: checkoutId, settings: checkoutSettings)!
              self.checkoutProvider?.delegate = self
-             self.checkoutProvider?.presentCheckout(forSubmittingTransactionCompletionHandler: {
-                 (transaction, error) in
-                 guard let transaction = transaction else {
-                     // Handle invalid transaction, check error
-                     // result1("error")
-                     result1(FlutterError.init(code: "1",message: "Error: " + self.transaction.debugDescription,details: nil))
-                     return
-                 }
-                 self.transaction = transaction
-                 if transaction.type == .synchronous {
-                     // If a transaction is synchronous, just request the payment status
-                     // You can use transaction.resourcePath or just checkout ID to do it
-                     DispatchQueue.main.async {
-                         result1("SYNC")
+             if self.brandsReadyUi.count == 1 && self.brandsReadyUi.contains("APPLEPAY") {
+             // Direct presentation of Apple Pay sheet
+             self.checkoutProvider?.presentCheckout(forPaymentBrand: "APPLEPAY", loadingHandler: { (isLoading) in
+             // Handle loading state if needed
+             }, completionHandler: { (transaction, error) in
+             self.handleTransactionResult(transaction: transaction, error: error, result1: result1)
+             }, cancelHandler: {
+             result1(FlutterError.init(code: "1", message: "Error : operation cancel", details: nil))
+             })
+             } else {
+                 self.checkoutProvider?.presentCheckout(forSubmittingTransactionCompletionHandler: {
+                     (transaction, error) in
+                     guard let transaction = transaction else {
+                         // Handle invalid transaction, check error
+                         // result1("error")
+                         result1(FlutterError.init(code: "1",message: "Error: " + self.transaction.debugDescription,details: nil))
+                         return
+                     }
+                     self.transaction = transaction
+                     if transaction.type == .synchronous {
+                         // If a transaction is synchronous, just request the payment status
+                         // You can use transaction.resourcePath or just checkout ID to do it
+                         DispatchQueue.main.async {
+                             result1("SYNC")
+                         }
+                     }
+                     else if transaction.type == .asynchronous {
+                         NotificationCenter.default.addObserver(self, selector: #selector(self.didReceiveAsynchronousPaymentCallback), name: Notification.Name(rawValue: "AsyncPaymentCompletedNotificationKey"), object: nil)
+                     }
+                     else {
+                         // result1("error")
+                         result1(FlutterError.init(code: "1",message:"Error : operation cancel",details: nil))
+                         // Executed in case of failure of the transaction for any reason
+                         print(self.transaction.debugDescription)
                      }
                  }
-                 else if transaction.type == .asynchronous {
-                     NotificationCenter.default.addObserver(self, selector: #selector(self.didReceiveAsynchronousPaymentCallback), name: Notification.Name(rawValue: "AsyncPaymentCompletedNotificationKey"), object: nil)
-                 }
-                 else {
+                 , cancelHandler: {
                      // result1("error")
-                     result1(FlutterError.init(code: "1",message:"Error : operation cancel",details: nil))
-                     // Executed in case of failure of the transaction for any reason
+                     result1(FlutterError.init(code: "1",message: "Error : operation cancel",details: nil))
+                     // Executed if the shopper closes the payment page prematurely
                      print(self.transaction.debugDescription)
-                 }
+                 })
              }
-                                                    , cancelHandler: {
-                                                    // result1("error")
-                                                     result1(FlutterError.init(code: "1",message: "Error : operation cancel",details: nil))
-                                                        // Executed if the shopper closes the payment page prematurely
-                                                        print(self.transaction.debugDescription)
-                                                    })
          }
+         }
+
 
      }
 
