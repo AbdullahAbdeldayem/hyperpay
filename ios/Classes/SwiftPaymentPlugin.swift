@@ -3,31 +3,31 @@ import UIKit
 import SafariServices
 
 public class SwiftPaymentPlugin: NSObject,FlutterPlugin ,SFSafariViewControllerDelegate, OPPCheckoutProviderDelegate   {
-    var type:String = "";
-    var mode:String = "";
-    var checkoutid:String = "";
-    var brand:String = "";
-    var brandsReadyUi:[String] = [];
-    var STCPAY:String = "";
-    var number:String = "";
-    var holder:String = "";
-    var year:String = "";
-    var month:String = "";
-    var cvv:String = "";
-    var pMadaVExp:String = "";
-    var prMadaMExp:String = "";
-    var brands:String = "";
-    var shopperResultURL:String = "";
-    var tokenID:String = "";
-    var payTypeSotredCard:String = "";
-    var applePaybundel:String = "";
-    var countryCode:String = "";
-    var currencyCode:String = "";
-    var setStorePaymentDetailsMode:String = "";
-    var lang:String = "";
-    var amount:Double = 1;
-    var themColorHex:String = "";
-    var companyName:String = "";
+    var type:String = ""
+    var mode:String = ""
+    var checkoutid:String = ""
+    var brand:String = ""
+    var brandsReadyUi:[String] = []
+    var STCPAY:String = ""
+    var number:String = ""
+    var holder:String = ""
+    var year:String = ""
+    var month:String = ""
+    var cvv:String = ""
+    var pMadaVExp:String = ""
+    var prMadaMExp:String = ""
+    var brands:String = ""
+    var shopperResultURL:String = ""
+    var tokenID:String = ""
+    var payTypeSotredCard:String = ""
+    var applePaybundel:String = ""
+    var countryCode:String = ""
+    var currencyCode:String = ""
+    var setStorePaymentDetailsMode:String = ""
+    var lang:String = ""
+    var amount:Double = 1
+    var themColorHex:String = ""
+    var companyName:String = ""
     var safariVC: SFSafariViewController?
     var transaction: OPPTransaction?
     var provider = OPPPaymentProvider(mode: OPPProviderMode.test)
@@ -148,8 +148,31 @@ public class SwiftPaymentPlugin: NSObject,FlutterPlugin ,SFSafariViewControllerD
              // Direct presentation of Apple Pay sheet
              self.checkoutProvider?.presentCheckout(forPaymentBrand: "APPLEPAY", loadingHandler: { (isLoading) in
              // Handle loading state if needed
-             }, completionHandler: { (transaction, error) in
-             self.handleTransactionResult(transaction: transaction, error: error, result1: result1)
+             }, completionHandler: {
+                 (transaction, error) in
+                 guard let transaction = transaction else {
+                     // Handle invalid transaction, check error
+                     // result1("error")
+                     result1(FlutterError.init(code: "1",message: "Error: " + self.transaction.debugDescription,details: nil))
+                     return
+                 }
+                 self.transaction = transaction
+                 if transaction.type == .synchronous {
+                     // If a transaction is synchronous, just request the payment status
+                     // You can use transaction.resourcePath or just checkout ID to do it
+                     DispatchQueue.main.async {
+                         result1("SYNC")
+                     }
+                 }
+                 else if transaction.type == .asynchronous {
+                     NotificationCenter.default.addObserver(self, selector: #selector(self.didReceiveAsynchronousPaymentCallback), name: Notification.Name(rawValue: "AsyncPaymentCompletedNotificationKey"), object: nil)
+                 }
+                 else {
+                     // result1("error")
+                     result1(FlutterError.init(code: "1",message:"Error : operation cancel",details: nil))
+                     // Executed in case of failure of the transaction for any reason
+                     print(self.transaction.debugDescription)
+                 }
              }, cancelHandler: {
              result1(FlutterError.init(code: "1", message: "Error : operation cancel", details: nil))
              })
